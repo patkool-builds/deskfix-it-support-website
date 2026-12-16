@@ -1,7 +1,8 @@
-
 /* =================================
    DESKFIX - CORPORATE BLUE THEME
 ================================= */
+
+/* COLOUR VARIABLES */
 
 :root {
     --navy: #0b1f3a;
@@ -12,6 +13,8 @@
     --muted: #64748b;
     --border: #e2e8f0;
 }
+
+/* GLOBAL RESET */
 
 * {
     margin: 0;
@@ -30,17 +33,29 @@ body {
     line-height: 1.6;
 }
 
+/* CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
 /* HEADER */
 
 header {
     background: var(--white);
     color: var(--navy);
     padding: 20px 8%;
+    border-bottom: 1px solid var(--border);
+}
+
+header .container {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    border-bottom: 1px solid var(--border);
+    gap: 15px;
 }
 
 header h1 {
@@ -77,16 +92,19 @@ nav a:hover {
 }
 
 .hero h2 {
+    color: var(--white);
     font-size: 42px;
     margin-bottom: 20px;
 }
 
 .hero p {
+    color: #cbd5e1;
     font-size: 18px;
     max-width: 650px;
     margin: 0 auto 30px;
-    color: #cbd5e1;
 }
+
+/* BUTTONS */
 
 button,
 .btn {
@@ -117,23 +135,29 @@ section h2 {
     color: var(--navy);
     text-align: center;
     font-size: 32px;
-    margin-bottom: 35px;
+    margin-bottom: 25px;
 }
 
 section p {
     color: var(--muted);
 }
 
-/* SERVICES */
+/* SERVICES SECTION */
 
 .services {
     background: var(--light-blue);
+    text-align: center;
+}
+
+.services > .container > p {
+    margin-bottom: 35px;
 }
 
 .service-container {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px;
+    text-align: left;
 }
 
 .service-card {
@@ -157,23 +181,71 @@ section p {
     font-size: 20px;
 }
 
-/* ABOUT */
+/* ABOUT SECTION */
 
-#about {
+.about {
     text-align: center;
-    max-width: 100%;
 }
 
-#about p {
+.about p {
     max-width: 750px;
     margin: 0 auto;
 }
 
-/* CONTACT */
+/* CONTACT SECTION */
 
-#contact {
+.contact {
     background: var(--light-blue);
     text-align: center;
+}
+
+.contact > .container > p {
+    margin-bottom: 25px;
+}
+
+/* SUPPORT REQUEST FORM */
+
+#supportForm {
+    max-width: 600px;
+    margin: 30px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#supportForm input,
+#supportForm select,
+#supportForm textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+}
+
+#supportForm input:focus,
+#supportForm select:focus,
+#supportForm textarea:focus {
+    outline: 2px solid var(--blue);
+    border-color: var(--blue);
+}
+
+#supportForm textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+#supportForm button {
+    width: 100%;
+    font-size: 15px;
+}
+
+#formMessage {
+    margin-top: 10px;
+    font-weight: 600;
 }
 
 /* FOOTER */
@@ -195,9 +267,12 @@ footer p {
 @media (max-width: 768px) {
 
     header {
-        flex-direction: column;
-        gap: 15px;
         padding: 20px;
+    }
+
+    header .container {
+        flex-direction: column;
+        text-align: center;
     }
 
     nav {
