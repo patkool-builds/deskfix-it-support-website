@@ -1,4 +1,3 @@
-
 // DESKFIX - SUPPORT FORM FUNCTIONALITY
 
 const supportForm = document.getElementById("supportForm");
