@@ -1,0 +1,43 @@
+
+// DESKFIX - SUPPORT FORM FUNCTIONALITY
+
+const supportForm = document.getElementById("supportForm");
+
+supportForm.addEventListener("submit", function(event) {
+
+    // Stop the browser from refreshing the page
+    event.preventDefault();
+
+    // Collect the customer's information
+    const name = document.getElementById("customerName").value.trim();
+    const email = document.getElementById("customerEmail").value.trim();
+    const service = document.getElementById("serviceType").value;
+    const issue = document.getElementById("issueDescription").value.trim();
+
+    // Find the message area
+    const message = document.getElementById("formMessage");
+
+    // Basic validation
+    if (!name || !email || !service || !issue) {
+        message.textContent = "Please complete all fields.";
+        return;
+    }
+
+    // Prepare an email request
+    const subject = encodeURIComponent("DeskFix Support Request");
+    const body = encodeURIComponent(
+        `Name: ${name}\n` +
+        `Email: ${email}\n` +
+        `Service: ${service}\n\n` +
+        `Issue: ${issue}`
+    );
+
+    // Display confirmation
+    message.textContent =
+        "Your request is ready. Your email app will open to send it.";
+
+    // Open the customer's email application
+    window.location.href =
+        `mailto:hello@deskfix.example?subject=${subject}&body=${body}`;
+
+});
